@@ -1,7 +1,7 @@
 /*
 Part of the study of Machine Learning
 
-Perceptron. A neural model
+Perceptron_Result. A neural model
 
 Categorization
 

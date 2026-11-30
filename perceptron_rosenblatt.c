@@ -31,6 +31,8 @@ static void reset_parameters()
     w_0 = 0;
     w_1 = 0;
     b = 0;
+
+    no_corrections = false;
 }
 
 static double calculate_z(double x_0, double x_1)
@@ -49,9 +51,9 @@ static int calculate_step_function(double z)
 }
 
 // Adjusting the parameters based on Rosenblatt's learning rule
-static void adjust_parameters(double x_0, double x_1, double y, double infered_y)
+static void adjust_parameters(double x_0, double x_1, double y, double inferred_y)
 {
-    double difference_y = (y - infered_y);
+    double difference_y = (y - inferred_y);
 
     w_0 = w_0 + (learning * difference_y * x_0);
     w_1 = w_1 + (learning * difference_y * x_1);
@@ -70,12 +72,17 @@ static void run_perceptron(double x_0[], double x_1[], double y[])
     {
         double z = calculate_z(x_0[i], x_1[i]);
 
-        double infered_y = calculate_step_function(z);
+        double inferred_y = calculate_step_function(z);
 
-        adjust_parameters(x_0[i], x_1[i], y[i], infered_y);
+        double difference_y = (y[i] - inferred_y);
+
+        if (difference_y != 0)
+        {
+            adjust_parameters(x_0[i], x_1[i], y[i], inferred_y);
+        }
     }
 
-    // Check the wieghts did not change in the entire epoch
+    // Check the weights did not change in the entire epoch
     if (last_w_0 == w_0 && last_w_1 == w_1 && last_b == b)
     {
         no_corrections = true;
@@ -84,28 +91,47 @@ static void run_perceptron(double x_0[], double x_1[], double y[])
     return;
 }
 
-static void did_the_model_converge(double x_0[], double x_1[], double y[])
+static bool did_the_model_converge(double x_0[], double x_1[], double y[])
 {
     for (int i = 0; i < size; i++)
     {
         double z = calculate_z(x_0[i], x_1[i]);
 
-        double infered_y = calculate_step_function(z);
+        double inferred_y = calculate_step_function(z);
 
-        if (y[i] - infered_y != 0)
+        if (y[i] - inferred_y != 0)
         {
-            printf("Model does not converged, loop found, data is not linearly separable \n");
-            return;
+            printf("Model does not converge, loop found, data is not linearly separable \n");
+            return false;
         }
     }
 
     printf("Model converged \n");
-    return;
+    return true;
 }
 
-void run_perceptron_rosenblatt_model(double x_0[], double x_1[], double y[], int n)
+Perceptron_Result run_perceptron_rosenblatt_model(double x_0[], double x_1[], double y[], int n)
 {
+
+    bool converged = false;
+
     reset_parameters();
+
+    if (n <= 0)
+    {
+        fprintf(stderr, "Data size <= 0 \n");
+
+        Perceptron_Parameters parameters = {
+            w_0,
+            w_1,
+            b};
+
+        Perceptron_Result perceptron_result = {
+            parameters,
+            converged};
+
+        return perceptron_result;
+    }
 
     size = n;
 
@@ -118,14 +144,14 @@ void run_perceptron_rosenblatt_model(double x_0[], double x_1[], double y[], int
 
         if (no_corrections == true)
         {
-            did_the_model_converge(x_0, x_1, y);
+            converged = did_the_model_converge(x_0, x_1, y);
             break;
         }
     }
 
     if (no_corrections == false)
     {
-        printf("Run out of iterations, model did not converge in %i iterations \n", max_iterations);
+        printf("Ran out of iterations, model did not converge in %i epochs \n", max_iterations);
     }
 
     printf("epoch: %i \n", epoch);
@@ -133,4 +159,15 @@ void run_perceptron_rosenblatt_model(double x_0[], double x_1[], double y[], int
     printf("w_0: %lf \n", w_0);
     printf("w_1: %lf \n", w_1);
     printf("b: %lf \n", b);
+
+    Perceptron_Parameters parameters = {
+        w_0,
+        w_1,
+        b};
+
+    Perceptron_Result perceptron_result = {
+        parameters,
+        converged};
+
+    return perceptron_result;
 }
