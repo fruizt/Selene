@@ -5,13 +5,11 @@ Perceptron. A neural model
 
 Categorization
 
-Given and input return the category
+Given an input return the category
 */
 
-#include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
-
 #include "perceptron_rosenblatt.h"
 
 /// Params

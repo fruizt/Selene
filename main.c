@@ -1,6 +1,6 @@
 #include "perceptron.h"
 #include "perceptron_rosenblatt.h"
-#include "model.h"
+#include "gradient_optimization.h"
 #include "examples/input.h"
 
 int main()
