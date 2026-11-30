@@ -1,5 +1,5 @@
 #include "perceptron.h"
-#include "perceptron_rosenblat.h"
+#include "perceptron_rosenblatt.h"
 #include "model.h"
 #include "examples/input.h"
 
