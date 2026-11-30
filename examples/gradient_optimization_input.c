@@ -1,4 +1,4 @@
-#include "input.h"
+#include "gradient_optimization_input.h"
 
 int input_1_n = 4;
 

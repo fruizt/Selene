@@ -166,7 +166,7 @@ static bool is_gradient_norm_stopping_criteria_satisfied(double grad_m, double g
     return false;
 }
 
-void run_model(double x[], double y[], int size)
+void run_gradient_optimization_model(double x[], double y[], int size)
 {
     int n = size;
 
