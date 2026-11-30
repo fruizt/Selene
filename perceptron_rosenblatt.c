@@ -26,6 +26,13 @@ static int size = 0;
 static int max_iterations = 1000;
 static bool no_corrections = false;
 
+static void reset_parameters()
+{
+    w_0 = 0;
+    w_1 = 0;
+    b = 0;
+}
+
 static double calculate_z(double x_0, double x_1)
 {
     return (w_0 * x_0) + (w_1 * x_1) + b;
@@ -77,7 +84,7 @@ static void run_perceptron(double x_0[], double x_1[], double y[])
     return;
 }
 
-static void did_the_model_converged(double x_0[], double x_1[], double y[])
+static void did_the_model_converge(double x_0[], double x_1[], double y[])
 {
     for (int i = 0; i < size; i++)
     {
@@ -96,16 +103,9 @@ static void did_the_model_converged(double x_0[], double x_1[], double y[])
     return;
 }
 
-void run_perceptron_rosenblat_model()
+void run_perceptron_rosenblatt_model(double x_0[], double x_1[], double y[], int n)
 {
-    /// Dummy test
-    int n = 4;
-
-    double x_0[] = {1, 2, 3, 4};
-    double x_1[] = {1, 2, 3, 4};
-
-    double y[] = {1, 1, 0, 0};
-    // ----------
+    reset_parameters();
 
     size = n;
 
@@ -118,9 +118,14 @@ void run_perceptron_rosenblat_model()
 
         if (no_corrections == true)
         {
-            did_the_model_converged(x_0, x_1, y);
+            did_the_model_converge(x_0, x_1, y);
             break;
         }
+    }
+
+    if (no_corrections == false)
+    {
+        printf("Run out of iterations, model did not converge in %i iterations \n", max_iterations);
     }
 
     printf("epoch: %i \n", epoch);
