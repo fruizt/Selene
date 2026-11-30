@@ -26,6 +26,11 @@ static int size = 0;
 static int max_iterations = 1000;
 static bool no_corrections = false;
 
+static double calculate_z(double x_0, double x_1)
+{
+    return (w_0 * x_0) + (w_1 * x_1) + b;
+}
+
 // Activation function: Step function
 static int calculate_step_function(double z)
 {
@@ -56,18 +61,38 @@ static void run_perceptron(double x_0[], double x_1[], double y[])
 
     for (int i = 0; i < size; i++)
     {
-        double z = (w_0 * x_0[i]) + (w_1 * x_1[i]) + b;
+        double z = calculate_z(x_0[i], x_1[i]);
 
         double infered_y = calculate_step_function(z);
 
         adjust_parameters(x_0[i], x_1[i], y[i], infered_y);
     }
 
+    // Check the wieghts did not change in the entire epoch
     if (last_w_0 == w_0 && last_w_1 == w_1 && last_b == b)
     {
         no_corrections = true;
     }
 
+    return;
+}
+
+static void did_the_model_converged(double x_0[], double x_1[], double y[])
+{
+    for (int i = 0; i < size; i++)
+    {
+        double z = calculate_z(x_0[i], x_1[i]);
+
+        double infered_y = calculate_step_function(z);
+
+        if (y[i] - infered_y != 0)
+        {
+            printf("Model does not converged, loop found, data is not linearly separable \n");
+            return;
+        }
+    }
+
+    printf("Model converged \n");
     return;
 }
 
@@ -93,6 +118,7 @@ void run_perceptron_rosenblat_model()
 
         if (no_corrections == true)
         {
+            did_the_model_converged(x_0, x_1, y);
             break;
         }
     }
