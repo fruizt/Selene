@@ -52,3 +52,37 @@ $b = b + \eta * (y-\hat{y})$
 Where $\eta$ is the learning rate.
 
 One full pass through all the points is called an epoch.
+
+--- 
+
+## Further discussions on Perceptrons
+
+![alt text](images/002_perceptron_001.png)
+
+![alt text](images/002_perceptron_002.png)
+
+Here there are some activation functions. We have already work with the step function.
+
+We know that given $z$ (the result of the weighted sum) that value is pass as a parameter to a non linear activation function. They do have different purposes.
+
+In the case of *Sigmoid* We have the function and the derivate in the image.
+
+The function is used to get the $\hat{y}$ (infered output). But the derivate is the one used in training to know how to modify the weights.
+
+As it can be seen in the image *Sigmoid* gives us a full range from 0 to 1. This is read as **how sure is the neuran that this is class 1**
+
+Basically it is not only the category we are returning using a threshold
+
+$sigmoid(z) > 0.5 \rightarrow class\ 1$
+
+$otherwise \rightarrow class\ 0$
+
+But we also get how certain we are of this answer.
+
+So for training this not only give us wether the model is wrong but also how wrong is the model.
+
+**Sigmoid**: 0.51 -> 'Barely Sure'
+
+**Sigmoid**: 0.98 -> 'Very Sure'
+
+And then the derivate is the gradient descent we will use to adjust the parameters.
