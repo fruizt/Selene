@@ -53,7 +53,7 @@ Where $\eta$ is the learning rate.
 
 One full pass through all the points is called an epoch.
 
---- 
+---
 
 ## Further discussions on Perceptrons
 
@@ -86,3 +86,12 @@ So for training this not only give us wether the model is wrong but also how wro
 **Sigmoid**: 0.98 -> 'Very Sure'
 
 And then the derivate is the gradient descent we will use to adjust the parameters.
+
+## Why are activation functions important?
+
+They introduce non linearity
+
+![alt text](images/002_perceptron_003.png)
+
+![alt text](images/002_perceptron_004.png)
+
