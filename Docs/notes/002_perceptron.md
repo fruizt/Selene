@@ -57,9 +57,9 @@ One full pass through all the points is called an epoch.
 
 ## Further discussions on Perceptrons
 
-![alt text](images/002_perceptron_001.png)
+![alt text](../images/002_perceptron_001.png)
 
-![alt text](images/002_perceptron_002.png)
+![alt text](../images/002_perceptron_002.png)
 
 Here there are some activation functions. We have already work with the step function.
 
@@ -91,7 +91,7 @@ And then the derivate is the gradient descent we will use to adjust the paramete
 
 They introduce non linearity
 
-![alt text](images/002_perceptron_003.png)
+![alt text](../images/002_perceptron_003.png)
 
-![alt text](images/002_perceptron_004.png)
+![alt text](../images/002_perceptron_004.png)
 

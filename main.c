@@ -2,6 +2,7 @@
 #include "perceptron_rosenblatt.h"
 #include "gradient_optimization.h"
 #include "examples/gradient_optimization_input.h"
+#include "libraries/matrix.h"
 
 int main()
 {
@@ -17,6 +18,8 @@ int main()
     double y[] = {1, 1, 0, 0};
     // ----------
 
-    run_perceptron_rosenblatt_model(x_0, x_1, y, n);
+    // run_perceptron_rosenblatt_model(x_0, x_1, y, n);
+
+    init_matrix();
     return 0;
 }
