@@ -3,12 +3,12 @@
 
 typedef struct Vector
 {
-    unsigned int lenght;
+    int length;
     bool isColumn;
     double *values;
 } Vector;
 
-Vector *create_vector(unsigned int lenght, double *values);
+Vector *create_vector(int length, double *values);
 Vector *transpose(Vector *vector);
 
 void print_vector(Vector *vector);

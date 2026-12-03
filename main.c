@@ -12,11 +12,19 @@ void create_vector_innit()
     double values[] = {1, 1, 1};
 
     Vector *vector_0 = create_vector(size, values);
+    if (vector_0 == NULL)
+    {
+        return;
+    }
     print_vector(vector_0);
 
     double values_1[] = {2, 2, 2};
 
     Vector *vector_1 = create_vector(size, values_1);
+    if (vector_1 == NULL)
+    {
+        return;
+    }
     print_vector(vector_1);
 
     vector_0 = transpose(vector_0);
@@ -26,8 +34,10 @@ void create_vector_innit()
     {
         fprintf(stderr, "Error calculating result value");
     }
-
-    printf(">> Result: %lf \n", result_value);
+    else
+    {
+        printf(">> Result: %lf \n", result_value);
+    }
 
     destroy_vector(vector_0);
     destroy_vector(vector_1);
