@@ -4,6 +4,31 @@
 #include "examples/gradient_optimization_input.h"
 #include "libraries/vector.h"
 
+void create_vector_innit()
+{
+    unsigned int size = 3;
+    double values[] = {1, 1, 1};
+
+    Vector *vector_0 = create_vector(size, values);
+    print_vector(vector_0);
+
+    double values_1[] = {2, 2, 2};
+
+    Vector *vector_1 = create_vector(size, values_1);
+    print_vector(vector_1);
+
+    vector_0 = transpose(vector_0);
+
+    double *result_vector = dot_product(vector_0, vector_1);
+
+    printf(">> Result: %lf \n", *result_vector);
+
+    destroy_vector(vector_0);
+    destroy_vector(vector_1);
+
+    return;
+}
+
 int main()
 {
     // run_gradient_optimization_model(input_2_x, input_2_y, input_2_n);
