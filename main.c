@@ -27,8 +27,6 @@ void create_vector_innit()
     }
     print_vector(vector_1);
 
-    vector_0 = transpose(vector_0);
-
     double result_value;
     if (dot_product(vector_0, vector_1, &result_value) == false)
     {

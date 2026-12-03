@@ -6,7 +6,7 @@ Vector *create_vector(int length, double *values)
 {
     if (length <= 0)
     {
-        fprintf(stderr, "Cannot create vector of length 0\n");
+        fprintf(stderr, "Cannot create vector of length <= 0\n");
         return NULL;
     }
 
@@ -36,26 +36,13 @@ Vector *create_vector(int length, double *values)
         return NULL;
     }
 
-    vector->isColumn = true;
     vector->length = length;
     vector->values = elements;
 
     return vector;
 }
 
-Vector *transpose(Vector *vector)
-{
-    if (vector == NULL)
-    {
-        fprintf(stderr, "Not a vector \n");
-        return NULL;
-    }
-
-    vector->isColumn = (vector->isColumn == true) ? false : true;
-    return vector;
-}
-
-void print_vector(Vector *vector)
+void print_vector(const Vector *vector)
 {
     if (vector == NULL)
     {
@@ -94,8 +81,7 @@ void destroy_vector(Vector *vector)
     return;
 }
 
-/// This product is only for vectors
-bool dot_product(Vector *vector_0, Vector *vector_1, double *result)
+bool dot_product(const Vector *vector_0, const Vector *vector_1, double *result)
 {
     if (vector_0 == NULL)
     {
@@ -111,19 +97,7 @@ bool dot_product(Vector *vector_0, Vector *vector_1, double *result)
 
     if (result == NULL)
     {
-        fprintf(stderr, "result is not a double \n");
-        return false;
-    }
-
-    if (vector_0->isColumn == true)
-    {
-        fprintf(stderr, "Error calculating dot product, Vector_0 is not transposed \n");
-        return false;
-    }
-
-    if (vector_1->isColumn == false)
-    {
-        fprintf(stderr, "Error calculating dot product, Vector_1 is transposed \n");
+        fprintf(stderr, "result is NULL \n");
         return false;
     }
 
