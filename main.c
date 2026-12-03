@@ -2,7 +2,7 @@
 #include "perceptron_rosenblatt.h"
 #include "gradient_optimization.h"
 #include "examples/gradient_optimization_input.h"
-#include "libraries/matrix.h"
+#include "libraries/vector.h"
 
 int main()
 {
@@ -20,6 +20,6 @@ int main()
 
     // run_perceptron_rosenblatt_model(x_0, x_1, y, n);
 
-    init_matrix();
+    create_vector_innit();
     return 0;
 }
