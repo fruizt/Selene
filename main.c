@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #include "perceptron.h"
 #include "perceptron_rosenblatt.h"
 #include "gradient_optimization.h"
@@ -20,9 +21,13 @@ void create_vector_innit()
 
     vector_0 = transpose(vector_0);
 
-    double *result_vector = dot_product(vector_0, vector_1);
+    double result_value;
+    if (dot_product(vector_0, vector_1, &result_value) == false)
+    {
+        fprintf(stderr, "Error calculating result value");
+    }
 
-    printf(">> Result: %lf \n", *result_vector);
+    printf(">> Result: %lf \n", result_value);
 
     destroy_vector(vector_0);
     destroy_vector(vector_1);
