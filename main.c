@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "perceptron.h"
 #include "perceptron_rosenblatt.h"
 #include "gradient_optimization.h"
