@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include "vector.h"
 
-Vector *create_vector(int length, double *values)
+Vector *create_vector(int length, const double *values)
 {
     if (length <= 0)
     {
