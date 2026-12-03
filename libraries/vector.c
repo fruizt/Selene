@@ -45,6 +45,13 @@ void print_vector(Vector *vector)
     return;
 }
 
+void destroy_vector(Vector *vector)
+{
+    free(vector);
+
+    return;
+}
+
 /// This product is only for vectors
 double *dot_product(Vector *vector_0, Vector *vector_1)
 {
@@ -99,6 +106,11 @@ void create_vector_innit()
     vector_0 = transpose(vector_0);
 
     double *result_vector = dot_product(vector_0, vector_1);
-    
+
     printf(">> Result: %lf \n", *result_vector);
+
+    destroy_vector(vector_0);
+    destroy_vector(vector_1);
+
+    return;
 }
