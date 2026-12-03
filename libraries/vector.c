@@ -116,3 +116,5 @@ bool dot_product(const Vector *vector_0, const Vector *vector_1, double *result)
 
     return true;
 }
+
+

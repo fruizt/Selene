@@ -7,7 +7,7 @@ typedef struct Vector
     double *values;
 } Vector;
 
-Vector *create_vector(int length, double *values);
+Vector *create_vector(int length, const double *values);
 
 void print_vector(const Vector *vector);
 void destroy_vector(Vector *vector);
