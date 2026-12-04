@@ -12,7 +12,7 @@ Given and input return the category
 #include <stdio.h>
 #include <stdbool.h>
 
-#include "perceptron.h"
+#include "perceptron_old.h"
 
 /// Params
 static double w_0 = 0;

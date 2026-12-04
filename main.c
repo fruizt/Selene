@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdbool.h>
-#include "perceptron.h"
+#include "perceptron_old.h"
 #include "perceptron_rosenblatt.h"
 #include "gradient_optimization.h"
 #include "examples/gradient_optimization_input.h"
