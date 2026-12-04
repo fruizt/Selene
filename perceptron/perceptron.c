@@ -82,5 +82,8 @@ Perceptron *create_perceptron(Vector *inputs)
         return NULL;
     }
 
+    perceptron->inputs = input_vector;
+    perceptron->params = param_vector;
+
     return perceptron;
 }
