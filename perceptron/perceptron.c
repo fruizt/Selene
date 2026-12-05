@@ -4,7 +4,7 @@
 #include <string.h>
 #include "../libraries/vector.h"
 
-Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activation_function)
+Perceptron *create_perceptron(int dimension_of_input, ActivationFunction activation_function)
 {
     if (activation_function != sigmoid && activation_function != step)
     {
@@ -12,26 +12,8 @@ Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activatio
         return NULL;
     }
 
-    if (inputs == NULL)
-    {
-        fprintf(stderr, "Inputs pointer is NULL\n");
-        return NULL;
-    }
-
-    if (inputs->length <= 0)
-    {
-        fprintf(stderr, "Inputs length is 0 or negative\n");
-        return NULL;
-    }
-
-    if (inputs->values == NULL)
-    {
-        fprintf(stderr, "Inputs values is NULL\n");
-        return NULL;
-    }
-
     // Input size + bias.
-    int length = inputs->length + 1;
+    int length = dimension_of_input + 1;
 
     /// Define the input vector -------------------------------------
     double *input_values = calloc(length, sizeof(double));
@@ -41,10 +23,6 @@ Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activatio
         fprintf(stderr, "Error allocating memory for input_values\n");
         return NULL;
     }
-
-    memcpy(input_values, inputs->values, (inputs->length) * sizeof(double));
-
-    input_values[length - 1] = 1; // The bias parameter goes with an input of 1.
 
     Vector *input_vector = create_vector(length, input_values);
     if (input_vector == NULL)
@@ -65,18 +43,13 @@ Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activatio
         return NULL;
     }
 
-    for (int i = 0; i < length; i++)
-    {
-        param_values[i] = 0;
-    }
-
     Vector *param_vector = create_vector(length, param_values);
     if (param_vector == NULL)
     {
         fprintf(stderr, "Error creating param_vector\n");
-        destroy_vector(input_vector);
         free(input_values);
         free(param_values);
+        destroy_vector(input_vector);
         return NULL;
     }
 
@@ -85,10 +58,10 @@ Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activatio
     if (perceptron == NULL)
     {
         fprintf(stderr, "Error allocating memory for perceptron\n");
-        destroy_vector(input_vector);
-        destroy_vector(param_vector);
         free(input_values);
         free(param_values);
+        destroy_vector(input_vector);
+        destroy_vector(param_vector);
         return NULL;
     }
 
@@ -101,3 +74,71 @@ Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activatio
 
     return perceptron;
 }
+
+Perceptron *create_perceptron_(int dimension_of_input, ActivationFunction activation_function)
+{
+    if (activation_function != sigmoid && activation_function != step)
+    {
+        fprintf(stderr, "Invalid activation function\n");
+        return NULL;
+    }
+
+    Vector *input_vector = create_vector_zeros(dimension_of_input);
+    if (input_vector == NULL)
+    {
+        fprintf(stderr, "Error creating input_vector\n");
+        return NULL;
+    }
+
+    Vector *param_vector = create_vector_zeros(dimension_of_input);
+    if (param_vector == NULL)
+    {
+        fprintf(stderr, "Error creating param_vector\n");
+        return NULL;
+    }
+
+    /// Defining the Perceptron
+    Perceptron *perceptron = malloc(sizeof(Perceptron));
+    if (perceptron == NULL)
+    {
+        fprintf(stderr, "Error allocating memory for perceptron\n");
+        destroy_vector(input_vector);
+        destroy_vector(param_vector);
+        return NULL;
+    }
+
+    perceptron->inputs = input_vector;
+    perceptron->params = param_vector;
+    perceptron->activation_function = activation_function;
+
+    return perceptron;
+}
+
+// In progress
+Perceptron *train_perceptron(Perceptron *perceptron, const Vector inputs[], const int y[], int size_of_training_set)
+{
+    if (size_of_training_set <= 0)
+    {
+        fprintf(stderr, "Size of training set negative or zero");
+        return NULL;
+    }
+
+    for (int i = 0; i < size_of_training_set; i++)
+    {
+    }
+    // Need to check that the vectors are valid
+
+    // Need to check that the vector lenght are good for this example
+
+    // Need to check that there are both arrays are of the same size
+
+    return perceptron;
+}
+
+/*
+
+Perceptron *perceptron = create_perceptron(4, sigmoid)
+
+train_perceptron(perceptron, X, Y)
+
+*/

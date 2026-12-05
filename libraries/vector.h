@@ -3,11 +3,15 @@
 
 typedef struct Vector
 {
-    int length;
+    int dimension;
     double *values;
 } Vector;
 
-Vector *create_vector(int length, const double *values);
+Vector *create_vector_zeros(int dimension);
+Vector *create_vector(int dimension, const double *source);
+
+bool copy_elements_from_source(Vector *vector, const double *source, int source_size);
+bool is_vector_valid(const Vector *vector);
 
 void print_vector(const Vector *vector);
 void destroy_vector(Vector *vector);

@@ -2,31 +2,20 @@
 #include <stdio.h>
 #include "vector.h"
 
-Vector *create_vector(int length, const double *values)
+Vector *create_vector_zeros(int dimension)
 {
-    if (length <= 0)
+    if (dimension <= 0)
     {
-        fprintf(stderr, "Length is negative or zero\n");
+        fprintf(stderr, " Dimension is negative or zero\n");
         return NULL;
     }
 
-    if (values == NULL)
-    {
-        fprintf(stderr, "Values is NULL\n");
-        return NULL;
-    }
-
-    double *elements = calloc(length, sizeof(double));
+    double *elements = calloc(dimension, sizeof(double));
 
     if (elements == NULL)
     {
         fprintf(stderr, "Error allocating memory for elements\n");
         return NULL;
-    }
-
-    for (int i = 0; i < length; i++)
-    {
-        elements[i] = values[i];
     }
 
     Vector *vector = malloc(sizeof(Vector));
@@ -37,25 +26,81 @@ Vector *create_vector(int length, const double *values)
         return NULL;
     }
 
-    vector->length = length;
+    vector->dimension = dimension;
     vector->values = elements;
 
     return vector;
 }
 
-void print_vector(const Vector *vector)
+Vector *create_vector(int dimension, const double *source)
+{
+    Vector *base_vector = create_vector_zeros(dimension);
+    if (base_vector == NULL)
+    {
+        fprintf(stderr, "Error allocating memory for vector\n");
+        return NULL;
+    }
+
+    if (copy_elements_from_source(base_vector, source, dimension) == false)
+    {
+        fprintf(stderr, "Error copying values for  vector\n");
+        free(base_vector);
+        return NULL;
+    }
+
+    return base_vector;
+}
+
+bool copy_elements_from_source(Vector *vector, const double *source, int source_size)
+{
+    if (is_vector_valid(vector) == false)
+    {
+        return false;
+    }
+
+    int length = (vector->dimension < source_size) ? vector->dimension : source_size;
+
+    for (int i = 0; i < length; i++)
+    {
+        vector->values[i] = source[i];
+    }
+
+    return true;
+}
+
+bool is_vector_valid(const Vector *vector)
 {
     if (vector == NULL)
     {
-        fprintf(stderr, "Not a vector \n");
+        return false;
+    }
+
+    if (vector->dimension <= 0)
+    {
+        return false;
+    }
+
+    if (vector->values == NULL)
+    {
+        return false;
+    }
+
+    return true;
+}
+
+void print_vector(const Vector *vector)
+{
+    if (is_vector_valid(vector) == false)
+    {
+        fprintf(stderr, "Vector is not valid \n");
         return;
     }
 
     printf(">> Vector: (");
 
-    for (int i = 0; i < vector->length; i++)
+    for (int i = 0; i < vector->dimension; i++)
     {
-        if (i == vector->length - 1)
+        if (i == vector->dimension - 1)
         {
             printf("%lf", vector->values[i]);
         }
@@ -72,7 +117,7 @@ void print_vector(const Vector *vector)
 
 void destroy_vector(Vector *vector)
 {
-    if (vector == NULL)
+    if (is_vector_valid(vector) == false)
     {
         return;
     }
@@ -84,13 +129,13 @@ void destroy_vector(Vector *vector)
 
 bool dot_product(const Vector *vector_0, const Vector *vector_1, double *result)
 {
-    if (vector_0 == NULL)
+    if (is_vector_valid(vector_0) == false)
     {
         fprintf(stderr, "vector_0 is not a vector \n");
         return false;
     }
 
-    if (vector_1 == NULL)
+    if (is_vector_valid(vector_1) == false)
     {
         fprintf(stderr, "vector_1 is not a vector \n");
         return false;
@@ -102,15 +147,15 @@ bool dot_product(const Vector *vector_0, const Vector *vector_1, double *result)
         return false;
     }
 
-    if (vector_0->length != vector_1->length)
+    if (vector_0->dimension != vector_1->dimension)
     {
-        fprintf(stderr, "Error calculating dot product, Vector_0 size: %i is different from Vector_1 size: %i \n", vector_0->length, vector_1->length);
+        fprintf(stderr, "Error calculating dot product, Vector_0 dimension: %i is different from Vector_1 dimension: %i \n", vector_0->dimension, vector_1->dimension);
         return false;
     }
 
     *result = 0;
 
-    for (int i = 0; i < vector_0->length; i++)
+    for (int i = 0; i < vector_0->dimension; i++)
     {
         *result += vector_0->values[i] * vector_1->values[i];
     }
