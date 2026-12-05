@@ -88,7 +88,7 @@ bool is_vector_valid(const Vector *vector)
     return true;
 }
 
-void print_vector(const Vector *vector)
+void print_vector_with_identifier(const Vector *vector, const char *id)
 {
     if (is_vector_valid(vector) == false)
     {
@@ -96,7 +96,7 @@ void print_vector(const Vector *vector)
         return;
     }
 
-    printf(">> Vector: (");
+    printf(">> %s: (", id);
 
     for (int i = 0; i < vector->dimension; i++)
     {
@@ -112,6 +112,12 @@ void print_vector(const Vector *vector)
 
     printf(") \n");
 
+    return;
+}
+
+void print_vector(const Vector *vector)
+{
+    print_vector_with_identifier(vector, "Vector");
     return;
 }
 

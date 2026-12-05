@@ -20,12 +20,19 @@ void create_vector_innit()
 
     double values_1[] = {2, 2, 2};
 
-    Vector *vector_1 = create_vector(size, values_1);
+    Vector *vector_1 = create_vector_zeros(size);
     if (vector_1 == NULL)
     {
         return;
     }
-    print_vector(vector_1);
+    print_vector_with_identifier(vector_1, "vector 1 empty");
+
+    if (copy_elements_from_source(vector_1, values_1, size) == false)
+    {
+        fprintf(stderr, "Error copying elements to vector\n");
+    }
+
+    print_vector_with_identifier(vector_1, "vector 1 with values");
 
     double result_value;
     if (dot_product(vector_0, vector_1, &result_value) == false)
