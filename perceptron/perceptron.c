@@ -4,8 +4,14 @@
 #include <string.h>
 #include "../libraries/vector.h"
 
-Perceptron *create_perceptron(const Vector *inputs)
+Perceptron *create_perceptron(const Vector *inputs, ActivationFunction activation_function)
 {
+    if (activation_function != sigmoid && activation_function != step)
+    {
+        fprintf(stderr, "Invalid activation function\n");
+        return NULL;
+    }
+
     if (inputs == NULL)
     {
         fprintf(stderr, "Inputs pointer is NULL\n");
@@ -88,6 +94,7 @@ Perceptron *create_perceptron(const Vector *inputs)
 
     perceptron->inputs = input_vector;
     perceptron->params = param_vector;
+    perceptron->activation_function = activation_function;
 
     free(input_values);
     free(param_values);
