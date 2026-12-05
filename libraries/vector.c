@@ -6,20 +6,21 @@ Vector *create_vector(int length, const double *values)
 {
     if (length <= 0)
     {
-        fprintf(stderr, "Cannot create vector of length <= 0\n");
+        fprintf(stderr, "Length is negative or zero\n");
         return NULL;
     }
 
     if (values == NULL)
     {
-        fprintf(stderr, "values were not given\n");
+        fprintf(stderr, "Values is NULL\n");
         return NULL;
     }
 
-    double *elements = malloc(length * sizeof(double));
+    double *elements = calloc(length, sizeof(double));
+
     if (elements == NULL)
     {
-        fprintf(stderr, "Error allocating memory for elements of the vector\n");
+        fprintf(stderr, "Error allocating memory for elements\n");
         return NULL;
     }
 
@@ -116,5 +117,3 @@ bool dot_product(const Vector *vector_0, const Vector *vector_1, double *result)
 
     return true;
 }
-
-
