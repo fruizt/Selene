@@ -12,65 +12,45 @@ Perceptron *create_perceptron(Vector *inputs)
         return NULL;
     }
 
-    if (inputs->length == 0)
+    if (inputs->length <= 0)
     {
-        fprintf(stderr, "Inputs length is 0\n");
+        fprintf(stderr, "Inputs length is 0 or negative\n");
         return NULL;
     }
 
-    int length = inputs->length + 1; // One element per input + bias
+    // Input size + bias.
+    int length = inputs->length + 1;
 
     /// Define the input vector -------------------------------------
-
-    double *owned_input_values = malloc(length * sizeof(double));
-    if (owned_input_values == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for owned_input_values\n");
-        return NULL;
-    }
+    double input_values[length];
 
     // Check if this works. If it does not we iterate throug all the elements in inputs and add them to owened_inputs
-    memcpy(owned_input_values, inputs->values, (length - 1) * sizeof(double));
+    memcpy(input_values, inputs->values, (inputs->length) * sizeof(double));
 
-    owned_input_values[length - 1] = 1; // bias = w_0
+    input_values[length - 1] = 1; // The bias parameter goes with an input of 1.
 
-    // Take ownership of the inputs
-    Vector *input_vector = malloc(sizeof(Vector));
+    Vector *input_vector = create_vector(length, input_values);
     if (input_vector == NULL)
     {
-        fprintf(stderr, "Error allocating memory for input_vector\n");
-        free(owned_input_values);
+        fprintf(stderr, "Error creating input_vector\n");
         return NULL;
     }
-
-    input_vector->length = length;
-    input_vector->values = owned_input_values;
 
     /// Define the params vector -------------------------------------
-    double *param_values = malloc(length * sizeof(double));
-    if (param_values == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for param_values\n");
-        destroy_vector(input_vector);
-        return NULL;
-    }
+    double param_values[length];
 
     for (int i = 0; i < length; i++)
     {
         param_values[i] = 0;
     }
 
-    Vector *param_vector = malloc(sizeof(Vector));
+    Vector *param_vector = create_vector(length, param_values);
     if (param_vector == NULL)
     {
-        fprintf(stderr, "Error allocating memory for param_vector\n");
-        free(param_values);
+        fprintf(stderr, "Error creating param_vector\n");
         destroy_vector(input_vector);
         return NULL;
     }
-
-    param_vector->length = length;
-    param_vector->values = param_values;
 
     /// Defining the Perceptron
     Perceptron *perceptron = malloc(sizeof(Perceptron));
