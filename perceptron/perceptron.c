@@ -4,6 +4,13 @@
 #include <string.h>
 #include "../libraries/vector.h"
 
+struct Perceptron
+{
+    Vector *params;
+    Vector *inputs;
+    ActivationFunction activation_function;
+};
+
 Perceptron *create_perceptron(int dimension_of_input, ActivationFunction activation_function)
 {
     if (activation_function != sigmoid && activation_function != step)
@@ -83,17 +90,20 @@ Perceptron *create_perceptron_(int dimension_of_input, ActivationFunction activa
         return NULL;
     }
 
-    Vector *input_vector = create_vector_zeros(dimension_of_input);
+    int dimension_of_perceptron = dimension_of_input + 1;
+
+    Vector *input_vector = create_vector_zeros(dimension_of_perceptron);
     if (input_vector == NULL)
     {
         fprintf(stderr, "Error creating input_vector\n");
         return NULL;
     }
 
-    Vector *param_vector = create_vector_zeros(dimension_of_input);
+    Vector *param_vector = create_vector_zeros(dimension_of_perceptron);
     if (param_vector == NULL)
     {
         fprintf(stderr, "Error creating param_vector\n");
+        destroy_vector(input_vector);
         return NULL;
     }
 

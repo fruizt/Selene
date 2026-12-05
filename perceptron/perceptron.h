@@ -8,9 +8,4 @@ typedef enum ActivationFunction
     sigmoid
 } ActivationFunction;
 
-typedef struct Perceptron
-{
-    Vector *params;
-    Vector *inputs;
-    ActivationFunction activation_function;
-} Perceptron;
+typedef struct Perceptron Perceptron;
