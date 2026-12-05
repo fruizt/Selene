@@ -34,6 +34,13 @@ void create_vector_innit()
 
     print_vector_with_identifier(vector_1, "vector 1 with values");
 
+    if (replace_vector_element(vector_1, 100, 1) == false)
+    {
+        fprintf(stderr, "Error replacing vector element\n");
+    }
+
+    print_vector_with_identifier(vector_1, "vector 1 after replacement");
+
     double result_value;
     if (dot_product(vector_0, vector_1, &result_value) == false)
     {

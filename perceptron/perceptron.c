@@ -6,8 +6,8 @@
 
 struct Perceptron
 {
-    Vector *params;
     Vector *inputs;
+    Vector *params;
     ActivationFunction activation_function;
 };
 

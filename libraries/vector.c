@@ -64,6 +64,26 @@ Vector *create_vector(int dimension, const double *source)
     return base_vector;
 }
 
+int get_vector_dimension(const Vector *vector)
+{
+    if (is_vector_valid(vector) == false)
+    {
+        return -1;
+    }
+
+    return vector->dimension;
+}
+
+const double *get_vector_values(const Vector *vector)
+{
+    if (is_vector_valid(vector) == false)
+    {
+        return NULL;
+    }
+
+    return vector->values;
+}
+
 bool copy_elements_from_source(Vector *vector, const double *source, int source_size)
 {
     if (source_size <= 0)
@@ -90,6 +110,30 @@ bool copy_elements_from_source(Vector *vector, const double *source, int source_
         vector->values[i] = source[i];
     }
 
+    return true;
+}
+
+bool replace_vector_element(Vector *vector, double source, int index)
+{
+    if (index < 0)
+    {
+        fprintf(stderr, "Index must be possitive than 0\n");
+        return false;
+    }
+
+    if (is_vector_valid(vector) == false)
+    {
+        fprintf(stderr, "Vector is not valid\n");
+        return false;
+    }
+
+    if (index >= vector->dimension)
+    {
+        fprintf(stderr, "Index must be less than vector dimension\n");
+        return false;
+    }
+
+    vector->values[index] = source;
     return true;
 }
 
