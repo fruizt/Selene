@@ -115,7 +115,7 @@ Perceptron *create_perceptron_(int dimension_of_input, ActivationFunction activa
 }
 
 // In progress
-Perceptron *train_perceptron(Perceptron *perceptron, const Vector inputs[], const int y[], int size_of_training_set)
+Perceptron *train_perceptron(Perceptron *perceptron, const Vector *inputs, const int y[], int size_of_training_set)
 {
     if (size_of_training_set <= 0)
     {

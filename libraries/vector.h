@@ -1,11 +1,7 @@
 #pragma once
 #include <stdbool.h>
 
-typedef struct Vector
-{
-    int dimension;
-    double *values;
-} Vector;
+typedef struct Vector Vector;
 
 Vector *create_vector_zeros(int dimension);
 Vector *create_vector(int dimension, const double *source);

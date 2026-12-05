@@ -2,6 +2,12 @@
 #include <stdio.h>
 #include "vector.h"
 
+struct Vector
+{
+    int dimension;
+    double *values;
+};
+
 Vector *create_vector_zeros(int dimension)
 {
     if (dimension <= 0)
@@ -34,6 +40,13 @@ Vector *create_vector_zeros(int dimension)
 
 Vector *create_vector(int dimension, const double *source)
 {
+
+    if (source == NULL)
+    {
+        fprintf(stderr, "Cannot create a vector using a NULL source\n");
+        return NULL;
+    }
+
     Vector *base_vector = create_vector_zeros(dimension);
     if (base_vector == NULL)
     {
@@ -44,7 +57,7 @@ Vector *create_vector(int dimension, const double *source)
     if (copy_elements_from_source(base_vector, source, dimension) == false)
     {
         fprintf(stderr, "Error copying values for  vector\n");
-        free(base_vector);
+        destroy_vector(base_vector);
         return NULL;
     }
 
