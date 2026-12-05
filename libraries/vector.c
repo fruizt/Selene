@@ -12,7 +12,7 @@ Vector *create_vector_zeros(int dimension)
 {
     if (dimension <= 0)
     {
-        fprintf(stderr, " Dimension is negative or zero\n");
+        fprintf(stderr, "Dimension is negative or zero\n");
         return NULL;
     }
 
@@ -66,8 +66,20 @@ Vector *create_vector(int dimension, const double *source)
 
 bool copy_elements_from_source(Vector *vector, const double *source, int source_size)
 {
+    if (source_size <= 0)
+    {
+        fprintf(stderr, "Source size must be greater than 0\n");
+        return false;
+    }
+
     if (is_vector_valid(vector) == false)
     {
+        return false;
+    }
+
+    if (source == NULL)
+    {
+        fprintf(stderr, "Cannot copy values from NULL\n");
         return false;
     }
 
@@ -103,6 +115,12 @@ bool is_vector_valid(const Vector *vector)
 
 void print_vector_with_identifier(const Vector *vector, const char *id)
 {
+    if (id == NULL)
+    {
+        fprintf(stderr, "id is NULL\n");
+        return;
+    }
+
     if (is_vector_valid(vector) == false)
     {
         fprintf(stderr, "Vector is not valid \n");
