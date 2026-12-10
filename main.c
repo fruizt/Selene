@@ -51,6 +51,8 @@ void create_vector_innit()
         printf(">> Result: %lf \n", result_value);
     }
 
+    
+
     destroy_vector(vector_0);
     destroy_vector(vector_1);
 
