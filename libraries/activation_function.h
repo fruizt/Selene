@@ -1,7 +1,9 @@
 #pragma once
 
-// typedef enum ActivationFunctions
-// {
-//     step,
-//     sigmoid
-// } ActivationFunctions;
+typedef enum ActivationFunction
+{
+    step,
+    sigmoid
+} ActivationFunction;
+
+double calculate_activation_function(double z, ActivationFunction function);

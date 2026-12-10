@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../libraries/vector.h"
+#include "../libraries/activation_function.h"
 
 struct Perceptron
 {
@@ -125,22 +126,42 @@ Perceptron *create_perceptron_(int dimension_of_input, ActivationFunction activa
 }
 
 // In progress
-Perceptron *train_perceptron(Perceptron *perceptron, const Vector *inputs, const int y[], int size_of_training_set)
+bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array, const int y_array[], int size_of_training_set)
 {
     if (size_of_training_set <= 0)
     {
         fprintf(stderr, "Size of training set negative or zero");
-        return NULL;
+        return false;
     }
 
     for (int i = 0; i < size_of_training_set; i++)
     {
+        double z = 0;
+
+        double inferred_result = 0;
+
+        if (is_vector_valid(input_vector_array[i]) == false)
+        {
+            return false;
+        }
+
+        if (!copy_elements_from_source(perceptron->inputs, get_vector_values(input_vector_array[i]), get_vector_dimension(input_vector_array[i])))
+        {
+            return false;
+        }
+
+        if (!replace_vector_element(perceptron->inputs, 1, get_vector_dimension(perceptron->inputs) - 1))
+        {
+            return false;
+        }
+
+        dot_product(perceptron->inputs, perceptron->params, &z);
+
+        // Call activation function
+        inferred_result = calculate_activation_function(z, perceptron->activation_function);
+
+        printf("Inferred result: %lf", inferred_result);
     }
-    // Need to check that the vectors are valid
-
-    // Need to check that the vector lenght are good for this example
-
-    // Need to check that there are both arrays are of the same size
 
     return perceptron;
 }
