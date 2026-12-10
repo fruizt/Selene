@@ -155,15 +155,25 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
                         return false;
                 }
 
-                dot_product(perceptron->inputs, perceptron->params, &z);
+                if (!dot_product(perceptron->inputs, perceptron->params, &z))
+                {
+                        return false;
+                }
 
                 // Call activation function
                 inferred_result = calculate_activation_function(z, perceptron->activation_function);
 
+                /*
+                So here is something interesting.  We need to check if it is good or not. 
+
+                But the check will depend?? if it is one or other activation function. 
+                
+                */
+
                 printf("Inferred result: %lf", inferred_result);
         }
 
-        return perceptron;
+        return true;
 }
 
 /*
