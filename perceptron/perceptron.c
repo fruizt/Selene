@@ -7,163 +7,163 @@
 
 struct Perceptron
 {
-    Vector *inputs;
-    Vector *params;
-    ActivationFunction activation_function;
+        Vector *inputs;
+        Vector *params;
+        ActivationFunction activation_function;
 };
 
 Perceptron *create_perceptron(int dimension_of_input, ActivationFunction activation_function)
 {
-    if (activation_function != sigmoid && activation_function != step)
-    {
-        fprintf(stderr, "Invalid activation function\n");
-        return NULL;
-    }
+        if (activation_function != sigmoid && activation_function != step)
+        {
+                fprintf(stderr, "Invalid activation function\n");
+                return NULL;
+        }
 
-    // Input size + bias.
-    int length = dimension_of_input + 1;
+        // Input size + bias.
+        int length = dimension_of_input + 1;
 
-    /// Define the input vector -------------------------------------
-    double *input_values = calloc(length, sizeof(double));
+        /// Define the input vector -------------------------------------
+        double *input_values = calloc(length, sizeof(double));
 
-    if (input_values == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for input_values\n");
-        return NULL;
-    }
+        if (input_values == NULL)
+        {
+                fprintf(stderr, "Error allocating memory for input_values\n");
+                return NULL;
+        }
 
-    Vector *input_vector = create_vector(length, input_values);
-    if (input_vector == NULL)
-    {
-        fprintf(stderr, "Error creating input_vector\n");
-        free(input_values);
-        return NULL;
-    }
+        Vector *input_vector = create_vector(length, input_values);
+        if (input_vector == NULL)
+        {
+                fprintf(stderr, "Error creating input_vector\n");
+                free(input_values);
+                return NULL;
+        }
 
-    /// Define the params vector -------------------------------------
-    double *param_values = calloc(length, sizeof(double));
+        /// Define the params vector -------------------------------------
+        double *param_values = calloc(length, sizeof(double));
 
-    if (param_values == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for param_values\n");
-        free(input_values);
-        destroy_vector(input_vector);
-        return NULL;
-    }
+        if (param_values == NULL)
+        {
+                fprintf(stderr, "Error allocating memory for param_values\n");
+                free(input_values);
+                destroy_vector(input_vector);
+                return NULL;
+        }
 
-    Vector *param_vector = create_vector(length, param_values);
-    if (param_vector == NULL)
-    {
-        fprintf(stderr, "Error creating param_vector\n");
+        Vector *param_vector = create_vector(length, param_values);
+        if (param_vector == NULL)
+        {
+                fprintf(stderr, "Error creating param_vector\n");
+                free(input_values);
+                free(param_values);
+                destroy_vector(input_vector);
+                return NULL;
+        }
+
+        /// Defining the Perceptron
+        Perceptron *perceptron = malloc(sizeof(Perceptron));
+        if (perceptron == NULL)
+        {
+                fprintf(stderr, "Error allocating memory for perceptron\n");
+                free(input_values);
+                free(param_values);
+                destroy_vector(input_vector);
+                destroy_vector(param_vector);
+                return NULL;
+        }
+
+        perceptron->inputs = input_vector;
+        perceptron->params = param_vector;
+        perceptron->activation_function = activation_function;
+
         free(input_values);
         free(param_values);
-        destroy_vector(input_vector);
-        return NULL;
-    }
 
-    /// Defining the Perceptron
-    Perceptron *perceptron = malloc(sizeof(Perceptron));
-    if (perceptron == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for perceptron\n");
-        free(input_values);
-        free(param_values);
-        destroy_vector(input_vector);
-        destroy_vector(param_vector);
-        return NULL;
-    }
-
-    perceptron->inputs = input_vector;
-    perceptron->params = param_vector;
-    perceptron->activation_function = activation_function;
-
-    free(input_values);
-    free(param_values);
-
-    return perceptron;
+        return perceptron;
 }
 
 Perceptron *create_perceptron_(int dimension_of_input, ActivationFunction activation_function)
 {
-    if (activation_function != sigmoid && activation_function != step)
-    {
-        fprintf(stderr, "Invalid activation function\n");
-        return NULL;
-    }
+        if (activation_function != sigmoid && activation_function != step)
+        {
+                fprintf(stderr, "Invalid activation function\n");
+                return NULL;
+        }
 
-    int dimension_of_perceptron = dimension_of_input + 1;
+        int dimension_of_perceptron = dimension_of_input + 1;
 
-    Vector *input_vector = create_vector_zeros(dimension_of_perceptron);
-    if (input_vector == NULL)
-    {
-        fprintf(stderr, "Error creating input_vector\n");
-        return NULL;
-    }
+        Vector *input_vector = create_vector_zeros(dimension_of_perceptron);
+        if (input_vector == NULL)
+        {
+                fprintf(stderr, "Error creating input_vector\n");
+                return NULL;
+        }
 
-    Vector *param_vector = create_vector_zeros(dimension_of_perceptron);
-    if (param_vector == NULL)
-    {
-        fprintf(stderr, "Error creating param_vector\n");
-        destroy_vector(input_vector);
-        return NULL;
-    }
+        Vector *param_vector = create_vector_zeros(dimension_of_perceptron);
+        if (param_vector == NULL)
+        {
+                fprintf(stderr, "Error creating param_vector\n");
+                destroy_vector(input_vector);
+                return NULL;
+        }
 
-    /// Defining the Perceptron
-    Perceptron *perceptron = malloc(sizeof(Perceptron));
-    if (perceptron == NULL)
-    {
-        fprintf(stderr, "Error allocating memory for perceptron\n");
-        destroy_vector(input_vector);
-        destroy_vector(param_vector);
-        return NULL;
-    }
+        /// Defining the Perceptron
+        Perceptron *perceptron = malloc(sizeof(Perceptron));
+        if (perceptron == NULL)
+        {
+                fprintf(stderr, "Error allocating memory for perceptron\n");
+                destroy_vector(input_vector);
+                destroy_vector(param_vector);
+                return NULL;
+        }
 
-    perceptron->inputs = input_vector;
-    perceptron->params = param_vector;
-    perceptron->activation_function = activation_function;
+        perceptron->inputs = input_vector;
+        perceptron->params = param_vector;
+        perceptron->activation_function = activation_function;
 
-    return perceptron;
+        return perceptron;
 }
 
 // In progress
 bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array, const int y_array[], int size_of_training_set)
 {
-    if (size_of_training_set <= 0)
-    {
-        fprintf(stderr, "Size of training set negative or zero");
-        return false;
-    }
-
-    for (int i = 0; i < size_of_training_set; i++)
-    {
-        double z = 0;
-
-        double inferred_result = 0;
-
-        if (is_vector_valid(input_vector_array[i]) == false)
+        if (size_of_training_set <= 0)
         {
-            return false;
+                fprintf(stderr, "Size of training set negative or zero");
+                return false;
         }
 
-        if (!copy_elements_from_source(perceptron->inputs, get_vector_values(input_vector_array[i]), get_vector_dimension(input_vector_array[i])))
+        for (int i = 0; i < size_of_training_set; i++)
         {
-            return false;
+                double z = 0;
+
+                double inferred_result = 0;
+
+                if (is_vector_valid(input_vector_array[i]) == false)
+                {
+                        return false;
+                }
+
+                if (!copy_elements_from_source(perceptron->inputs, get_vector_values(input_vector_array[i]), get_vector_dimension(input_vector_array[i])))
+                {
+                        return false;
+                }
+
+                if (!replace_vector_element(perceptron->inputs, 1, get_vector_dimension(perceptron->inputs) - 1))
+                {
+                        return false;
+                }
+
+                dot_product(perceptron->inputs, perceptron->params, &z);
+
+                // Call activation function
+                inferred_result = calculate_activation_function(z, perceptron->activation_function);
+
+                printf("Inferred result: %lf", inferred_result);
         }
 
-        if (!replace_vector_element(perceptron->inputs, 1, get_vector_dimension(perceptron->inputs) - 1))
-        {
-            return false;
-        }
-
-        dot_product(perceptron->inputs, perceptron->params, &z);
-
-        // Call activation function
-        inferred_result = calculate_activation_function(z, perceptron->activation_function);
-
-        printf("Inferred result: %lf", inferred_result);
-    }
-
-    return perceptron;
+        return perceptron;
 }
 
 /*
