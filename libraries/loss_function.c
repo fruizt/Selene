@@ -23,3 +23,8 @@ static double calculate_squared_error(double inferred_result, double result)
 {
     return pow(inferred_result - result, 2);
 }
+
+double calculate_loss_change(double loss, double last_loss)
+{
+    return ((double)fabs(loss - last_loss)) / last_loss;
+}
