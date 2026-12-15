@@ -15,7 +15,7 @@ double calculate_activation_function(double z, ActivationFunction function)
         case sigmoid:
                 return calculate_sigmoid_function(z);
         default:
-                fprintf(stderr, ">> Activation Function %u not defined \n", function);
+                fprintf(stderr, ">> Activation Function %u is not defined \n", function);
                 abort();
                 break;
         }

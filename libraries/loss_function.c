@@ -1,5 +1,7 @@
 #include "loss_function.h"
 #include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 static double calculate_squared_error(double inferred_result, double result);
 
@@ -11,6 +13,8 @@ double calculate_loss_function(double inferred_result, double result, LossFuncti
         return calculate_squared_error(inferred_result, result);
 
     default:
+        fprintf(stderr, ">> Loss Function %u is not defined \n", loss_function);
+        abort();
         break;
     }
 }
