@@ -8,6 +8,8 @@ step function
 
 ```c
 
+
+
 int calculacte_step_function(double Z) 
 {
     if (z < 0) return 0;
@@ -19,5 +21,11 @@ int calculacte_step_function(double Z)
 /// ----
 
 
+{
+    double calculate_activation_function(double z, ActivationFunction function)
+    switch function:
 
+    
+
+}
 ```

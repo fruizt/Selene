@@ -167,6 +167,12 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
                 So here is something interesting.  We need to check if it is good or not. 
 
                 But the check will depend?? if it is one or other activation function. 
+
+                So in case of sigmoid. We want to decide wether if the result is 1 or 0 based on 
+                
+                the result of the activation function and then we want to use the percentage of cenrtainty to 
+
+                se how much we will move on the gradient                
                 
                 */
 
