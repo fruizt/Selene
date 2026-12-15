@@ -11,6 +11,7 @@ const int max_epochs = 1000;
 
 /// Epsilons: Stopping criteria
 const double epsilon_loss_change = 0.0001;
+const double epsilon_loss = 0.0001;
 
 struct Perceptron
 {
@@ -143,7 +144,7 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
 
         if (size_of_training_set <= 0)
         {
-                fprintf(stderr, "Size of training set negative or zero");
+                fprintf(stderr, "Size of training set negative or zero\n");
                 return false;
         }
 
@@ -201,14 +202,15 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
 
                         */
 
-                        printf("Inferred result: %lf", inferred_result);
+                        printf("Inferred result: %lf \n", inferred_result);
                 }
 
                 epoch_loss = ((double)1 / size_of_training_set) * epoch_loss;
 
-                if (epoch_loss == 0)
+                if (epoch_loss < epsilon_loss)
                 {
-                        printf(">> Epoch loss is 0, ");
+                        printf(">> Epoch loss is less than epsilon_loss \n");
+                        // Stopping criteria hit
                 }
 
                 // Check that there is atleast a last_loss defined (So no point in running in iteration 0) and check that last_loss is not 0 -> indetermination
@@ -219,7 +221,7 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
 
                         if (loss_change < epsilon_loss_change)
                         {
-                                // Converged
+                                // Stopping criteria hit
                         }
                 }
 
@@ -228,7 +230,7 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
 
         if (epoch == max_epochs)
         {
-                printf(">> Maximun number of epochs achieved");
+                printf(">> Maximun number of epochs achieved \n");
         }
 
         return true;
