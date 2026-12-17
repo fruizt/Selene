@@ -20,6 +20,8 @@ struct Perceptron
         ActivationFunction activation_function;
 };
 
+static void perceptron_parameter_adjustment();
+
 Perceptron *create_perceptron(int dimension_of_input, ActivationFunction activation_function)
 {
         if (activation_function != sigmoid && activation_function != step)
@@ -188,6 +190,8 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
 
                         epoch_loss += loss;
 
+                        perceptron_parameter_adjustment();
+
                         // Check the differences in error
                         /*
                         So here is something interesting.  We need to check if it is good or not.
@@ -236,6 +240,18 @@ bool train_perceptron(Perceptron *perceptron, const Vector **input_vector_array,
         return true;
 }
 
+static void perceptron_parameter_adjustment(ActivationFunction activation_function)
+{
+
+        if (activation_function != sigmoid)
+        {
+                // Not DEFINED FOR NOW
+                abort();
+        }
+
+
+        
+}
 /*
 
 Perceptron *perceptron = create_perceptron(4, sigmoid)
